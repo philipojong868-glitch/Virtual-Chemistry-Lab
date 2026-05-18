@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Lab: Iodine Clock Reaction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="lab-container">
+    <div class="controls">
+        <h2>Lab Controls</h2>
+        <hr class="divider">
+
+        <div class="control-group">
+            <label>Hydrogen Peroxide [H₂O₂] Vol: <span class="value-display" id="v_peroxide_val">25 mL</span></label>
+            <input type="range" id="v_peroxide" min="5" max="50" value="25" step="5">
+        </div>
+
+        <div class="control-group">
+            <label>Potassium Iodide [KI] Vol: <span class="value-display" id="v_iodide_val">25 mL</span></label>
+            <input type="range" id="v_iodide" min="5" max="50" value="25" step="5">
+        </div>
+
+        <div class="control-group">
+            <label>Sodium Thiosulfate [Na₂S₂O₃] Vol: <span class="value-display" id="v_thio_val">10 mL</span></label>
+            <input type="range" id="v_thio" min="2" max="20" value="10" step="1">
+        </div>
+
+        <div class="control-group">
+            <label>Temperature: <span class="value-display" id="temp_val">25 °C</span></label>
+            <input type="range" id="temp" min="5" max="60" value="25" step="5">
+        </div>
+
+        <button id="mix_btn">Mix Solutions</button>
+        <button id="reset_btn" class="secondary-btn">Reset Lab</button>
+    </div>
+
+    <div class="simulation">
+        <h2>Virtual Beaker</h2>
+        <div class="beaker-stage">
+            <div class="beaker">
+                <div id="liquid_mesh" class="liquid"></div>
+            </div>
+            <div class="timer-display" id="stopwatch">0.00s</div>
+        </div>
+        <div id="log">Adjust sliders and click Mix to begin the practical.</div>
+
+        <div class="notebook-container">
+            <h3>Your Lab Notebook</h3>
+            <table id="lab_table">
+                <thead>
+                    <tr>
+                        <th>Trial</th>
+                        <th>[H₂O₂] mL</th>
+                        <th>[KI] mL</th>
+                        <th>Temp</th>
+                        <th>Time Elapsed</th>
+                    </tr>
+                </thead>
+                <tbody id="table_body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

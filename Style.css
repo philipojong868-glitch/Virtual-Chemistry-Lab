@@ -1,0 +1,180 @@
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --primary: #2b6cb0;
+    --primary-hover: #1a4971;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.lab-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+    .lab-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.controls, .simulation {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.value-display {
+    font-weight: normal;
+    color: #666;
+    float: right;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:disabled {
+    background-color: #cbd5e0;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background-color: #e2e8f0;
+    color: #333;
+}
+.secondary-btn:hover {
+    background-color: #cbd5e0;
+}
+
+/* Beaker Graphics */
+.beaker-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    background: #edf2f7;
+    border-radius: 8px;
+    position: relative;
+    padding: 20px;
+}
+
+.beaker {
+    width: 140px;
+    height: 160px;
+    border: 4px solid #718096;
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(to bottom, transparent 10%, rgba(255,255,255,0.5) 10%);
+}
+
+.liquid {
+    width: 100%;
+    height: 75%;
+    background-color: rgba(240, 244, 248, 0.4);
+    border-radius: 0 0 12px 12px;
+    transition: background-color 1.4s ease-in-out;
+}
+
+.liquid.reacted {
+    background-color: rgba(12, 17, 43, 0.98);
+}
+
+.timer-display {
+    margin-top: 15px;
+    font-size: 1.6rem;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+#log {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    min-height: 35px;
+}
+
+/* Notebook Table Styling */
+.notebook-container {
+    margin-top: 10px;
+    border-top: 2px dashed var(--border-color);
+    padding-top: 15px;
+}
+
+.notebook-container h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #edf2f7;
+    font-weight: 600;
+}
